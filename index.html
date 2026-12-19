@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kill Team Mission Generator</title>
+    <title>Kill Team 2026 Mission Generator</title>
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="mobile-web-app-capable" content="yes">
@@ -84,20 +84,69 @@
             letter-spacing: 2px;
         }
 
-       .error-text {
+        .error-text {
             font-size: 1.2rem;
             color: #ff3333;
             text-shadow: 0 0 10px rgba(255, 51, 51, 0.8);
             animation: alarmBlink 1.2s step-end infinite;
         }
 
-        @keyframes alarmBlink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
-
         .glitch-text {
             animation: textGlitch 3s infinite;
+        }
+
+        /* KILLZONE FILTER TOGGLES */
+        .filter-label {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            opacity: 0.5;
+            text-align: left;
+            margin-bottom: 8px;
+        }
+
+        .filter-group {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .killzone-toggle {
+            flex: 1;
+            min-width: 115px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .killzone-toggle input {
+            display: none;
+        }
+
+        .killzone-toggle span {
+            display: block;
+            padding: 8px 6px;
+            border: 1px solid #1a4d1a;
+            color: #4d7a4d;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            transition: all 0.15s;
+            background: rgba(51, 255, 51, 0.02);
+        }
+
+        .killzone-toggle span::before {
+            content: "[ ] ";
+        }
+
+        .killzone-toggle input:checked + span {
+            border-color: var(--term-green);
+            color: var(--term-green);
+            text-shadow: var(--term-glow);
+            background: rgba(51, 255, 51, 0.12);
+        }
+
+        .killzone-toggle input:checked + span::before {
+            content: "[X] ";
         }
 
         button {
@@ -153,34 +202,15 @@
             animation: blink 1s step-end infinite;
         }
 
-        /* ANIMATIONS */
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
+        .credits {
+            margin-top: 35px;
+            font-size: 1rem;
+            color: #55aa55; 
+            opacity: 0.7;
+            text-shadow: none;
+            letter-spacing: 1px;
         }
 
-        @keyframes screenFlicker {
-            0% { opacity: 0.95; }
-            4% { opacity: 0.8; }
-            8% { opacity: 0.95; }
-            40% { opacity: 0.95; }
-            41% { opacity: 0.6; text-shadow: none; } 
-            42% { opacity: 0.95; }
-            80% { opacity: 0.95; }
-            81% { opacity: 0.7; }
-            83% { opacity: 1; }
-            100% { opacity: 0.95; }
-        }
-
-        @keyframes textGlitch {
-            0% { transform: translate(0) }
-            20% { transform: translate(-2px, 1px) }
-            21% { transform: translate(0) }
-            60% { transform: translate(0) }
-            61% { transform: translate(2px, -1px) }
-            62% { transform: translate(0) }
-            100% { transform: translate(0) }
-        }
         /* VCR Tracking and Severe Glitch Effects */
         #vcr-glitch-overlay {
             position: fixed;
@@ -209,7 +239,6 @@
             animation: vcrScroll 0.2s linear infinite;
         }
 
-        /* These classes activate the damage when triggered by JavaScript */
         body.severe-glitch #vcr-glitch-overlay {
             display: block;
         }
@@ -217,6 +246,40 @@
         body.severe-glitch .container {
             animation: containerTear 0.1s infinite;
             filter: contrast(180%) hue-rotate(-20deg) saturate(200%);
+        }
+
+        /* ANIMATIONS */
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        @keyframes alarmBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        @keyframes screenFlicker {
+            0% { opacity: 0.95; }
+            4% { opacity: 0.8; }
+            8% { opacity: 0.95; }
+            40% { opacity: 0.95; }
+            41% { opacity: 0.6; text-shadow: none; } 
+            42% { opacity: 0.95; }
+            80% { opacity: 0.95; }
+            81% { opacity: 0.7; }
+            83% { opacity: 1; }
+            100% { opacity: 0.95; }
+        }
+
+        @keyframes textGlitch {
+            0% { transform: translate(0) }
+            20% { transform: translate(-2px, 1px) }
+            21% { transform: translate(0) }
+            60% { transform: translate(0) }
+            61% { transform: translate(2px, -1px) }
+            62% { transform: translate(0) }
+            100% { transform: translate(0) }
         }
 
         @keyframes vcrScroll {
@@ -231,36 +294,31 @@
             75% { transform: skewX(5deg) translateX(-4px); }
             100% { transform: skewX(0deg) translateX(0); }
         }
-        
-        .credits {
-            margin-top: 35px;
-            font-size: 1rem;
-            color: #55aa55; 
-            opacity: 0.7;
-            text-shadow: none;
-            letter-spacing: 1px;
-        }
-
-        .credits a {
-            color: var(--term-green);
-            text-decoration: none;
-            border-bottom: 1px dotted #55aa55;
-            transition: all 0.2s ease;
-        }
-
-        .credits a:hover, .credits a:active {
-            color: #fff;
-            border-bottom: 1px solid #fff;
-            text-shadow: var(--term-glow);
-        }
     </style>
 </head>
 <body>
     <div id="vcr-glitch-overlay"></div>
+
     <div class="container">
         <div class="header glitch-text">
-            <h1>Adeptus Administratum Force Deployment</h1>
+            <h1>+++ KILL TEAM 2026 +++</h1>
             <div class="error-text">SYS_ERR: COGITATOR DAMAGED</div>
+        </div>
+
+        <div class="filter-label">ACTIVE KILLZONES:</div>
+        <div class="filter-group">
+            <label class="killzone-toggle">
+                <input type="checkbox" value="Killzone: Hivesprawl" checked>
+                <span>HIVESPRAWL</span>
+            </label>
+            <label class="killzone-toggle">
+                <input type="checkbox" value="Killzone: Tomb World" checked>
+                <span>TOMB WORLD</span>
+            </label>
+            <label class="killzone-toggle">
+                <input type="checkbox" value="Killzone: Volkus" checked>
+                <span>VOLKUS</span>
+            </label>
         </div>
         
         <button onclick="generateMission()">> FORCE_EXECUTE <span class="cursor"></span></button>
@@ -283,23 +341,36 @@
             <div style="font-size: 0.9rem; color: #888; text-align: left; margin-bottom: 5px;">[ TAP IMAGE TO ENLARGE ]</div>
             <img id="map-image" src="" alt="Map Layout" style="max-width: 100%; border: 2px solid #1a4d1a; border-radius: 5px; margin-top: 5px; box-shadow: 0 0 15px rgba(51, 255, 51, 0.15); opacity: 0.85; cursor: pointer;">
         </div>
-        
+
         <div class="credits">
-            Maps designed by Squad-Games – <a href="https://www.squad-games.net" target="_blank" rel="noopener noreferrer">www.squad-games.net</a>
+            Approved Ops 2026 – Killzone Layouts
         </div>
-        
-        <div id="image-modal" onclick="closeModal()" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(3, 5, 3, 0.95); z-index: 1000; align-items: center; justify-content: center; flex-direction: column; cursor: pointer;">
-            <img id="modal-img" src="" alt="Enlarged Map" style="max-width: 95vw; max-height: 85vh; border: 2px solid var(--term-green); border-radius: 5px; box-shadow: var(--term-glow);">
-            <div style="color: var(--term-green); margin-top: 20px; font-size: 1.5rem; text-shadow: var(--term-glow); animation: blink 2s step-end infinite;">[ TAP ANYWHERE TO CLOSE ]</div>
-        </div>
+    </div>
+
+    <!-- FULL-SCREEN IMAGE MODAL -->
+    <div id="image-modal" onclick="closeModal()" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(3, 5, 3, 0.95); z-index: 1000; align-items: center; justify-content: center; flex-direction: column; cursor: pointer;">
+        <img id="modal-img" src="" alt="Enlarged Map" style="max-width: 95vw; max-height: 85vh; border: 2px solid var(--term-green); border-radius: 5px; box-shadow: var(--term-glow);">
+        <div style="color: var(--term-green); margin-top: 20px; font-size: 1.5rem; text-shadow: var(--term-glow); animation: blink 2s step-end infinite;">[ TAP ANYWHERE TO CLOSE ]</div>
+    </div>
 
     <script>
         const terrainLayouts = {
-            "Squad-Games Vulkus Map Pack 2.0": Array.from({length: 12}, (_, i) => `Map${i + 1}`),
-            "Squad-Games Gallowdark": Array.from({length: 13}, (_, i) => `Map${i + 1}`)
+            "Killzone: Hivesprawl": Array.from({length: 6}, (_, i) => `Map ${i + 1}`),
+            "Killzone: Tomb World": Array.from({length: 6}, (_, i) => `Map ${i + 1}`),
+            "Killzone: Volkus": Array.from({length: 6}, (_, i) => `Map ${i + 1}`)
         };
         
-        const critOps = ["01", "02", "03", "04", "05", "07", "08"];
+        const critOps = [
+            "01 - SECURE",
+            "02 - LOOT",
+            "03 - TRANSMISSION",
+            "04 - ALIGN DATA-SPIRITS",
+            "05 - SACRED GROUND",
+            "06 - KEY EXTRACTION",
+            "07 - SIGNAL PULSE",
+            "08 - UNLOCK ARCHEOTECH",
+            "09 - SEQUENCE CODE"
+        ];
 
         function getRandomItem(arr) {
             return arr[Math.floor(Math.random() * arr.length)];
@@ -326,33 +397,45 @@
             }, 30); 
         }
 
-        // New function to close the modal
         function closeModal() {
             document.getElementById('image-modal').style.display = 'none';
         }
 
         function generateMission() {
-            const terrainKeys = Object.keys(terrainLayouts);
-            const selectedTerrain = getRandomItem(terrainKeys);
-            const selectedMap = getRandomItem(terrainLayouts[selectedTerrain]);
-            const selectedCritOp = getRandomItem(critOps);
+            const checkedBoxes = document.querySelectorAll('.killzone-toggle input:checked');
+            const activeTerrains = Array.from(checkedBoxes).map(cb => cb.value);
 
             document.getElementById('map-image-container').style.display = 'none';
 
+            if (activeTerrains.length === 0) {
+                document.getElementById('terrain-val').innerText = "> ERR: NO KILLZONE SELECTED";
+                document.getElementById('map-val').innerText = "> [ ABORTED ]";
+                document.getElementById('critop-val').innerText = "> [ ABORTED ]";
+                return;
+            }
+
+            const selectedTerrain = getRandomItem(activeTerrains);
+            const selectedMap = getRandomItem(terrainLayouts[selectedTerrain]);
+            const selectedCritOp = getRandomItem(critOps);
+
             scrambleText('terrain-val', selectedTerrain);
             setTimeout(() => scrambleText('map-val', selectedMap), 150);
-            setTimeout(() => scrambleText('critop-val', `OPERATION ${selectedCritOp}`), 300);
+            setTimeout(() => scrambleText('critop-val', selectedCritOp), 300);
 
             setTimeout(() => {
                 const imgContainer = document.getElementById('map-image-container');
                 const imgElement = document.getElementById('map-image');
                 
-                let prefix = selectedTerrain.includes("Vulkus") ? "vulkus" : "gallowdark";
-                let mapNum = selectedMap.replace("Map", ""); 
+                let prefix = "volkus";
+                if (selectedTerrain.includes("Hivesprawl")) {
+                    prefix = "hivesprawl";
+                } else if (selectedTerrain.includes("Tomb World")) {
+                    prefix = "tombworld";
+                }
                 
+                let mapNum = selectedMap.replace("Map ", ""); 
                 imgElement.src = `maps/${prefix}_${mapNum}.jpg`;
                 
-                // Add the click event to open the modal
                 imgElement.onclick = function() {
                     document.getElementById('modal-img').src = this.src;
                     document.getElementById('image-modal').style.display = 'flex';
@@ -361,14 +444,11 @@
                 imgContainer.style.display = "block";
             }, 800); 
         }
+
         function triggerRandomAnomaly() {
-            // Check for a glitch every 5 seconds
             setInterval(() => {
-                // A 5% chance to trigger the anomaly
-                if (Math.random() < 0.25) {
+                if (Math.random() < 0.05) {
                     document.body.classList.add('severe-glitch');
-                    
-                    // The glitch lasts for a random, jarring fraction of a second (100ms to 400ms)
                     const duration = Math.floor(Math.random() * 300) + 100;
                     setTimeout(() => {
                         document.body.classList.remove('severe-glitch');
@@ -377,7 +457,6 @@
             }, 5000);
         }
 
-        // Start the anomaly protocol when the page loads
         window.addEventListener('load', triggerRandomAnomaly);
     </script>
     <script>
@@ -391,9 +470,3 @@
     </script>
 </body>
 </html>
-
-
-
-
-
-
